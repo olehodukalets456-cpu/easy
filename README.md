@@ -9,6 +9,6 @@
 3. **Логотип.** Заменить `assets/logo-dark.svg`, `assets/logo-light.svg`, `assets/favicon.svg` и `assets/img/og.jpg`.
 4. **Менеджеры.** `CONFIG.managers`: список для проверки ника. Все, кто пишет партнёрам, должны быть здесь.
 5. **Индексация.** В `index.html` стоит `noindex`, убрать при необходимости.
-6. **og:image.** После переезда на поддомен прописать полный URL.
+6. **og:image и og:url.** Сейчас указывают на GitHub Pages. После переезда на поддомен заменить адрес в `index.html`.
 
 В вебхук уходят: `who`, `sources`, `geo`, `telegram`, `event_id`, `page`, UTM-метки и `fbclid`.

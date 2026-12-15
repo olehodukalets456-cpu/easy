@@ -62,14 +62,18 @@ const geoList = () => geoIn.value.split(',').map(s => s.trim()).filter(Boolean);
 const syncGeo = () => {
   const v = geoList().map(s => s.toLowerCase());
   $$('#geo-groups .chip').forEach(b => b.setAttribute('aria-pressed', v.includes(b.textContent.toLowerCase())));
+  window.globe?.set(geoList());
 };
-$('#geo-groups').addEventListener('click', e => {
-  const b = e.target.closest('.chip');
-  if (!b) return;
-  const n = b.textContent, l = geoList(), i = l.findIndex(x => x.toLowerCase() === n.toLowerCase());
+const toggleGeo = n => {
+  const l = geoList(), i = l.findIndex(x => x.toLowerCase() === n.toLowerCase());
   i < 0 ? l.push(n) : l.splice(i, 1);
   geoIn.value = l.join(', ');
   syncGeo(); dockText();
+  if (i < 0) window.globe?.focus(n);
+};
+$('#geo-groups').addEventListener('click', e => {
+  const b = e.target.closest('.chip');
+  if (b) toggleGeo(b.textContent);
 });
 geoIn.addEventListener('input', () => { syncGeo(); dockText(); });
 

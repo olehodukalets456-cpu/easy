@@ -1,6 +1,6 @@
 # Easy Traff: лендинг для медиабайеров
 
-Статика без сборки: `index.html`, `styles.css`, `main.js`, `assets/`.
+Статика без сборки: `index.html`, `styles.css`, `main.js`, `globe.js`, `assets/`.
 
 ## Перед запуском
 
@@ -12,3 +12,7 @@
 6. **og:image и og:url.** Сейчас указывают на GitHub Pages. После переезда на поддомен заменить адрес в `index.html`.
 
 В вебхук уходят: `who`, `sources`, `geo`, `telegram`, `event_id`, `page`, UTM-метки и `fbclid`.
+
+## Планета
+
+`globe.js`: 3D-глобус на WebGL2 без библиотек. Список стран берётся из `CONFIG.geo` и `CONFIG.hotGeo`, отдельно ничего настраивать не надо. Если WebGL2 недоступен, остаётся фото `assets/img/globe.webp`. Карта: Natural Earth, Крым в составе Украины. Текстуры: NASA Blue Marble.

@@ -42,8 +42,8 @@ h3{font-size:clamp(25px,2.3vw,34px);letter-spacing:-.03em;line-height:1.08}
 .chip{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:rgba(255,255,255,.14);font-size:17px;cursor:pointer;transition:background-color .15s,color .15s}
 .chip[aria-pressed=true]{font-weight:700}
 
-/* шапка */
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:32px;height:68px;padding:0 var(--pad);background:var(--studio)}
+/* шапка: почти непрозрачная, иначе Chrome обрезает под ней canvas с планетой */
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:32px;height:68px;padding:0 var(--pad);background:rgba(223,221,222,.985)}
 .top__logo{margin-right:auto}
 .top__nav{display:flex;gap:26px;font-size:16px}
 .top__nav a{text-decoration:none;padding:10px 0}
@@ -86,6 +86,15 @@ h1{font-size:min(10.9vw,17svh);line-height:1.06;letter-spacing:-.05em}
 /* гео */
 .geo{position:relative;background:#120503;color:var(--cream);overflow:hidden}
 .geo__globe{position:absolute;right:0;top:0;width:50%;height:100%;object-fit:cover;object-position:20% 40%;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
+.geo__sky,.geo__canvas{position:absolute;opacity:0;transition:opacity .7s}
+.geo__sky{right:0;top:0;width:60%;height:100%;background:url(assets/geo/sky.webp) center/100% 100%;--m:linear-gradient(90deg,transparent,rgba(0,0,0,.08) 16%,rgba(0,0,0,.5) 38%,#000 66%);-webkit-mask:var(--m);mask:var(--m)}
+.geo__canvas{inset:0;width:100%;height:100%;touch-action:pan-y}
+.geo__globe{transition:opacity .7s .3s}
+.geo--live .geo__sky,.geo--live .geo__canvas{opacity:1}
+.geo--live .geo__globe{opacity:0}
+/* текст лежит поверх планеты, но не мешает её крутить */
+.geo__body{pointer-events:none}
+.geo__body :is(h2,h3,p,.chip){pointer-events:auto}
 .geo__body{position:relative;padding:var(--gap) var(--pad);display:grid;gap:28px;max-width:960px}
 .geo__groups{display:grid;gap:26px;margin-top:12px}
 .geo__group{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}
@@ -225,7 +234,9 @@ fieldset{border:0;padding:0;min-width:0}
   .seg button{flex:1;padding:0 8px}
   .who__panel .btn{width:100%}
   .geo__globe{width:100%;height:400px;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent);object-position:30% 45%}
-  .geo__body{padding-top:310px}
+  .geo__sky{width:100%;height:440px;background-size:100% 150%;background-position:top;--m:linear-gradient(#000 45%,transparent)}
+  .geo__canvas{height:440px;-webkit-mask:linear-gradient(#000 62%,transparent 96%);mask:linear-gradient(#000 62%,transparent 96%)}
+  .geo__body{padding-top:370px}
   .geo__group{grid-template-columns:1fr;gap:8px}
   .geo .chip{padding:0 15px;font-size:16px}
   .models__list>div{grid-template-columns:1fr}

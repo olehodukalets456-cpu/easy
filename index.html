@@ -97,9 +97,11 @@
 
 <section class="geo" id="geo">
   <img class="geo__globe" src="assets/img/globe.webp" alt="" width="1200" height="1590" loading="lazy">
+  <div class="geo__sky" aria-hidden="true"></div>
+  <canvas class="geo__canvas" id="globe-canvas" aria-hidden="true"></canvas>
   <div class="geo__body">
     <h2>Топ-гео под гемблинг и беттинг</h2>
-    <p class="lead">Нажми на свои гео, они сразу попадут в заявку. Яркие&nbsp;— с горячими офферами.</p>
+    <p class="lead">Нажми на свои гео в списке или на планете, они сразу попадут в заявку. Яркие&nbsp;— с горячими офферами.</p>
     <div class="geo__groups" id="geo-groups"></div>
     <p class="geo__more">Не нашёл своё? Всего в работе 50+ гео, напиши нужное прямо в заявке.</p>
   </div>
@@ -232,5 +234,6 @@
 
 <a class="dock btn btn--hot" id="dock" href="#brief">Получить оффер</a>
 <script src="main.js"></script>
+<script src="globe.js"></script>
 </body>
 </html>

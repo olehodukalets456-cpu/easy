@@ -16,3 +16,5 @@
 ## Планета
 
 `globe.js`: 3D-глобус на WebGL2 без библиотек. Список стран берётся из `CONFIG.geo` и `CONFIG.hotGeo`, отдельно ничего настраивать не надо. Если WebGL2 недоступен, остаётся фото `assets/img/globe.webp`. Карта: Natural Earth, Крым в составе Украины. Текстуры: NASA Blue Marble.
+
+После правок в `styles.css`, `main.js` или `globe.js` подними `?v=` в `index.html`, иначе у людей до 10 минут будет старый кэш.

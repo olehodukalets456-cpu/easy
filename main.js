@@ -347,3 +347,5 @@ function setLang(l, save) {
 $('#lang').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.lang, true); });
 setLang(lang);
 setWho('solo');
+// переводы меняют высоту блоков, поэтому переход по якорю (#geo, #models) повторяем после загрузки
+if (location.hash.length > 1) addEventListener('load', () => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }));

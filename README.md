@@ -4,14 +4,14 @@
 
 ## Перед запуском
 
-1. **Куда падают заявки.** `main.js`, блок `CONFIG`: `leadTelegram` (чат, где открывается готовая заявка) и `webhook` (Make.com). Без вебхука заявка не сохраняется, если человек не нажал «Отправить» в Telegram.
+1. **Куда падают заявки.** `main.js`, блок `CONFIG`: `leadTelegram` (чат, где открывается готовая заявка) и `webhook` (адрес веб-приложения Google Apps Script, пишет заявки в Google Таблицу). Без него заявка не сохраняется, если человек не нажал «Отправить» в Telegram.
 2. **Пиксель.** `CONFIG.pixelId`. События: `PageView`, `Contact` (клик в Telegram), `Lead` (заявка, с `eventID`; тот же id уходит в вебхук как `event_id` для CAPI).
 3. **Логотип.** Заменить `assets/logo-dark.svg`, `assets/logo-light.svg`, `assets/favicon.svg` и `assets/img/og.jpg`.
 4. **Менеджеры.** `CONFIG.managers`: фото (`assets/img/<pic>.webp` и `<pic>-sm.webp`), роль, ник, текст и ссылки на трёх языках.
 5. **Индексация.** В `index.html` стоит `noindex`, убрать при необходимости.
 6. **og:image и og:url.** Сейчас указывают на GitHub Pages. После переезда на поддомен заменить адрес в `index.html`.
 
-В вебхук уходят: `who`, `sources`, `geo`, `geo_codes`, `telegram`, `lang`, `event_id`, `page`, UTM-метки и `fbclid`.
+В вебхук уходят: `who`, `sources`, `geo`, `geo_codes`, `telegram`, `lang`, `event_id`, UTM-метки и `fbclid`.
 
 ## Планета
 

@@ -1,7 +1,7 @@
 /* Всё, что меняется без верстальщика, лежит здесь. */
 const CONFIG = {
   leadTelegram: 'kate_cbdo',   // кому открывается готовая заявка
-  webhook: '',                 // Make.com webhook: заявка сохранится, даже если человек не нажал «Отправить»
+  webhook: '',                 // адрес Google Apps Script (…/exec): заявка пишется в таблицу, даже если человек не нажал «Отправить»
   pixelId: '',                 // Meta Pixel ID: PageView, Contact, Lead
   // Страны — двухбуквенные коды из countries.js, названия на трёх языках подставятся сами
   geo: {
@@ -279,8 +279,23 @@ const leadText = () => [
   `${t('m_tg')}: ${contact() || '…'}`,
 ].join('\n');
 
+// пишет заявку в таблицу, при сбое пробует ещё дважды; дубли отсекает event_id на стороне скрипта
+async function save(body, id) {
+  for (const wait of [0, 1500, 5000]) {
+    if (wait) await new Promise(r => setTimeout(r, wait)); // первая попытка — сразу, до перехода в Telegram
+    try {
+      const r = await (await fetch(CONFIG.webhook, { method: 'POST', body, keepalive: true })).json();
+      if (r.ok) { savedId = id; showDone(); return; }
+      if (r.error === 'bad_request') return;
+    } catch {}
+  }
+}
+
 const form = $('#lead'), sendBtn = $('#lead [type=submit]');
-let lastSent = '';
+let lastSent = '', lastId = '', savedId = '', chat = '';
+function showDone() {
+  $('#done').replaceChildren(t(lastId === savedId ? 'saved' : 'done') + ' ', el('a', { href: chat, target: '_blank', rel: 'noopener', textContent: t('again') }));
+}
 form.addEventListener('submit', e => {
   e.preventDefault();
   const bad = Object.keys(RULES).filter(k => !check(k));
@@ -293,19 +308,20 @@ form.addEventListener('submit', e => {
   if (text !== lastSent) {              // повторный клик не создаёт вторую заявку
     lastSent = text;
     const id = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+    lastId = id;
     if (CONFIG.webhook) {
       const body = new URLSearchParams({
         who: $('[name=who]:checked').value, sources: [...picked].map(sourceName).join(', '),
         geo: geoList().join(', ') || '-', geo_codes: geoCodes().join(','), telegram: contact(),
-        lang, event_id: id, page: location.origin + location.pathname,
+        lang, event_id: id,
       });
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(k => params.get(k) && body.set(k, params.get(k)));
-      fetch(CONFIG.webhook, { method: 'POST', mode: 'no-cors', keepalive: true, body }).catch(() => {});
+      save(body, id);
     }
     track('Lead', { content_name: $('[name=who]:checked').value }, { eventID: id });
   }
   sendBtn.disabled = true; setTimeout(() => { sendBtn.disabled = false; }, 2000);
-  $('#done').replaceChildren(t('done') + ' ', el('a', { href: url, target: '_blank', rel: 'noopener', textContent: t('again') }));
+  chat = url; showDone();
   if (!window.open(url, '_blank')) location.href = url;
 });
 

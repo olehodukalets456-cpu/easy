@@ -258,7 +258,9 @@ fieldset[aria-invalid] .chip{box-shadow:inset 0 0 0 2px #b32400}
   .brands img{height:13px}
   .brands .brands__afro{height:21px}
   .who,.faq,.brief__in,.steps ol,.team__panel{grid-template-columns:1fr}
-  .who__pic{order:-1;min-height:280px}
+  .who__pic{order:-1;min-height:0;aspect-ratio:1/.94}
+  #pic-team{object-position:50% 0}
+  #pic-solo{object-position:50% 40%}
   .seg{display:flex;width:100%}
   .seg button{flex:1;padding:0 8px}
   .who__panel .btn{width:100%}

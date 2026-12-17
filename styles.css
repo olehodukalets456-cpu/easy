@@ -69,9 +69,10 @@ h1{font-size:min(10.9vw,17svh);line-height:1.06;letter-spacing:-.05em}
 .hero__cta{display:flex;flex-wrap:wrap;gap:12px}
 .brands{position:relative;display:flex;align-items:center;gap:20px 48px;padding:22px var(--pad);background:var(--ink);color:#fff}
 .brands p{flex:none;font-size:16px}
-.brands ul{flex:1;display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:980px;margin-left:auto}
+.brands ul{flex:1;display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1080px;margin-left:auto}
 .brands img{height:26px;width:auto}
 .brands .brands__afro{height:44px}
+.brands .brands__1x{height:38px}
 
 .say{padding:var(--gap) var(--pad)}
 .say p{font:500 clamp(30px,4.5vw,68px)/1.14 var(--display);letter-spacing:-.035em;max-width:21em;text-wrap:pretty}
@@ -254,9 +255,10 @@ fieldset[aria-invalid] .chip{box-shadow:inset 0 0 0 2px #b32400}
   .hero__cta .btn{flex:1 1 150px;padding:0 14px;min-height:54px;font-size:16px}
   .brands{display:block;padding:16px var(--pad) 18px}
   .brands p{font-size:14px;margin-bottom:12px}
-  .brands ul{display:grid;grid-template-columns:repeat(4,auto);gap:12px;justify-content:space-between}
-  .brands img{height:13px}
-  .brands .brands__afro{height:21px}
+  .brands ul{display:grid;grid-template-columns:repeat(5,auto);align-items:center;gap:8px;justify-content:space-between}
+  .brands img{height:min(2.9vw,16px)}
+  .brands .brands__afro{height:min(4.9vw,27px)}
+  .brands .brands__1x{height:min(4.7vw,26px)}
   .who,.faq,.brief__in,.steps ol,.team__panel{grid-template-columns:1fr}
   .who__pic{order:-1;min-height:0;aspect-ratio:1/.94}
   #pic-team{object-position:50% 0}
@@ -304,6 +306,7 @@ fieldset[aria-invalid] .chip{box-shadow:inset 0 0 0 2px #b32400}
   .hero__foot p{font-size:18px}
   .brands{padding-block:15px}
   .brands .brands__afro{height:34px}
+  .brands .brands__1x{height:31px}
   .brands img{height:22px}
 }
 @media (max-width:760px) and (max-height:740px){

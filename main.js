@@ -1,7 +1,7 @@
 /* Всё, что меняется без верстальщика, лежит здесь. */
 const CONFIG = {
   leadTelegram: 'kate_cbdo',   // кому открывается готовая заявка
-  webhook: '',                 // адрес Google Apps Script (…/exec): заявка пишется в таблицу, даже если человек не нажал «Отправить»
+  webhook: 'https://script.google.com/macros/s/AKfycbx5SDmCayEo35iqq-7kCYyrNhoyYerBqNsWbNTE87QXE8iXjcEX8wi9XtvRJlKH5ceaKA/exec', // адрес Google Apps Script (…/exec): заявка пишется в таблицу, даже если человек не нажал «Отправить»
   pixelId: '1135387395735276',               // Meta Pixel ID: PageView, Contact, Lead
   // Страны — двухбуквенные коды из countries.js, названия на трёх языках подставятся сами
   geo: {

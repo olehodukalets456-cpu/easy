@@ -2,7 +2,7 @@
 const CONFIG = {
   leadTelegram: 'kate_cbdo',   // кому открывается готовая заявка
   webhook: '',                 // адрес Google Apps Script (…/exec): заявка пишется в таблицу, даже если человек не нажал «Отправить»
-  pixelId: '',                 // Meta Pixel ID: PageView, Contact, Lead
+  pixelId: '1135387395735276',               // Meta Pixel ID: PageView, Contact, Lead
   // Страны — двухбуквенные коды из countries.js, названия на трёх языках подставятся сами
   geo: {
     asia:   ['IN', 'BD', 'MY', 'LK', 'TH', 'JO', 'BH', 'SY'],
@@ -102,6 +102,7 @@ for (const [region, codes] of Object.entries(CONFIG.geo)) {
   const h = el('h3'); h.dataset.region = region;
   $('#geo-groups').append(el('div', { className: 'geo__group' }, h, el('div', { className: 'chips' }, ...codes.map(c => chip(c, CONFIG.hotGeo.includes(c))))));
 }
+$('#geo-form').append(...[...new Set([...CONFIG.hotGeo, ...Object.values(CONFIG.geo).flat()])].map(c => chip(c)));
 ['#src-big', '#src-form'].forEach(id => $(id).append(...CONFIG.sources.map((_, i) => chip(i))));
 
 /* Гео: поле в заявке — единственный источник правды, чипы и планета его повторяют */
@@ -109,8 +110,17 @@ const geoList = () => geoIn.value.split(/[,;\n]/).map(s => s.trim()).filter(Bool
 const geoCodes = () => geoList().map(toCode).filter(Boolean);
 const syncGeo = () => {
   const v = geoCodes();
-  $$('#geo-groups .chip').forEach(b => b.setAttribute('aria-pressed', v.includes(b.dataset.key)));
+  $$('#geo-groups .chip, #geo-form .chip').forEach(b => b.setAttribute('aria-pressed', v.includes(b.dataset.key)));
+  showGeoPick();
   window.globe?.set(v);
+};
+/* Список гео в заявке: сам открывается, если наверху ничего не выбрали; открывшись, не прячется под рукой */
+let geoOpen = false;
+const showGeoPick = () => {
+  const empty = !geoList().length;
+  $('#geo-pick').hidden = !(empty || geoOpen);
+  $('#geo-pick p').hidden = !empty;
+  $('#geo-more').hidden = empty || geoOpen;
 };
 const toggleGeo = code => {
   const l = geoList(), i = l.findIndex(x => toCode(x) === code);
@@ -121,6 +131,8 @@ const toggleGeo = code => {
   if (i < 0) window.globe?.focus(code);
 };
 $('#geo-groups').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) toggleGeo(b.dataset.key); });
+$('#geo-form').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { geoOpen = true; toggleGeo(b.dataset.key); } });
+$('#geo-more').addEventListener('click', () => { geoOpen = true; showGeoPick(); $('#geo-form .chip').focus(); });
 
 const syncSources = () => $$('#src-big .chip, #src-form .chip').forEach(x => x.setAttribute('aria-pressed', picked.has(+x.dataset.key)));
 $$('#src-big, #src-form').forEach(box => box.addEventListener('click', e => {
@@ -259,7 +271,7 @@ function suggest() {
   b.addEventListener('click', () => { l[i] = countryName(code); geoIn.value = l.join(', '); syncGeo(); refresh(); recheck('geo'); geoIn.focus(); });
   box.append(b);
 }
-geoIn.addEventListener('input', () => { if (geoIn.value.trim()) noGeo.checked = false; syncGeo(); refresh(); recheck('geo'); });
+geoIn.addEventListener('input', () => { geoOpen ||= !$('#geo-pick').hidden; if (geoIn.value.trim()) noGeo.checked = false; syncGeo(); refresh(); recheck('geo'); });
 geoIn.addEventListener('blur', () => { if (geoIn.value.trim()) check('geo'); setTimeout(suggest); });
 noGeo.addEventListener('change', () => { refresh(); noGeo.checked ? check('geo') : recheck('geo'); });
 tgIn.addEventListener('input', () => { refresh(); recheck('tg'); });
@@ -295,6 +307,7 @@ const form = $('#lead'), sendBtn = $('#lead [type=submit]');
 let lastSent = '', lastId = '', savedId = '', chat = '';
 function showDone() {
   $('#done').replaceChildren(t(lastId === savedId ? 'saved' : 'done') + ' ', el('a', { href: chat, target: '_blank', rel: 'noopener', textContent: t('again') }));
+  $('#insta').hidden = false;
 }
 form.addEventListener('submit', e => {
   e.preventDefault();
@@ -312,7 +325,7 @@ form.addEventListener('submit', e => {
     if (CONFIG.webhook) {
       const body = new URLSearchParams({
         who: $('[name=who]:checked').value, sources: [...picked].map(sourceName).join(', '),
-        geo: geoList().join(', ') || '-', geo_codes: geoCodes().join(','), telegram: contact(),
+        geo: geoList().join(', ') || 'Не обрав, підібрати', geo_codes: geoCodes().join(','), telegram: contact(),
         lang, event_id: id,
       });
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(k => params.get(k) && body.set(k, params.get(k)));
@@ -324,6 +337,8 @@ form.addEventListener('submit', e => {
   chat = url; showDone();
   if (!window.open(url, '_blank')) location.href = url;
 });
+
+$('#insta-btn').addEventListener('click', () => window.fbq && fbq('trackCustom', 'InstagramClick', { content_name: 'after_lead' }));
 
 /* ---------- нижняя кнопка на мобильном и черновик сообщения ---------- */
 const dock = $('#dock');
@@ -347,12 +362,12 @@ function setLang(l, save) {
   document.title = t('title');
   $$('[data-i]').forEach(n => { n.innerHTML = PAGE[l][n.dataset.i]; });
   $$('[data-region]').forEach(n => { n.textContent = t(n.dataset.region); });
-  $$('#geo-groups .chip').forEach(b => { b.textContent = countryName(b.dataset.key); });
+  $$('#geo-groups .chip, #geo-form .chip').forEach(b => { b.textContent = countryName(b.dataset.key); });
   $$('#src-big .chip, #src-form .chip').forEach(b => { b.textContent = sourceName(+b.dataset.key); });
   $$('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   geoIn.placeholder = t('ph_geo'); tgIn.placeholder = t('ph_tg');
   geoIn.value = codes.map(c => countryName(c) || c).join(', ');
-  $('#done').replaceChildren();
+  if (chat) showDone();
   shown.forEach(check); suggest();
   setManager(current); syncGeo(); refresh();
   if (!save) return;
